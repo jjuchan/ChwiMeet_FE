@@ -1,0 +1,7 @@
+# 빌드 컨텍스트에서 제외 (용량·속도, 그리고 .env 파일이 이미지에 들어가지 않게)
+node_modules
+.next
+.git
+.env*
+*.md
+images

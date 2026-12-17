@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Docker 배포용: 실행에 필요한 파일만 .next/standalone에 모음 (Vercel 배포에는 영향 없음)
+  output: "standalone",
   images: {
     remotePatterns: [
       {

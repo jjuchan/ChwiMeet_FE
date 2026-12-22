@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>취밋 ChwiMeet</title>
+<meta name="description" content="취미 장비를 빌리고 빌려주는 P2P 대여 플랫폼, 취밋">
+<meta property="og:title" content="취밋 ChwiMeet">
+<meta property="og:description" content="취미 장비를 빌리고 빌려주는 P2P 대여 플랫폼">
+<meta property="og:image" content="https://chwimeet.vercel.app/assets/posts.jpg">
+<link rel="icon" href="assets/logo.png">
+<style>
+:root{color-scheme:light;--blue:#1557f5;--ink:#15171c;--mute:#555b67;--line:#dfe3ea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible{outline:3px solid #ffb800;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.in{max-width:1120px;margin:auto}
+.hero{background:var(--blue);color:#fff;padding-top:24px}
+.brand{font-weight:800;font-size:20px;margin-bottom:clamp(32px,5vw,64px)}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);align-items:center}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.18;letter-spacing:-.02em}
+.lead{margin-top:16px;font-size:17px}
+.status{margin-top:28px;padding:16px 18px;background:#0b3fc2;border-radius:10px}
+.status b{display:block}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font-weight:700;text-decoration:none;border:1px solid #fff}
+.links a.main{background:#fff;color:var(--blue)}
+.links a[hidden]{display:none}
+video{width:100%;aspect-ratio:1000/460;background:#eef1f6;border-radius:8px}
+h2{font-size:clamp(25px,3vw,34px);line-height:1.25;margin-bottom:28px}
+.demos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px}
+.demos video{border:1px solid var(--line)}
+h3{font-size:19px;margin-top:14px}
+.demos p,.note{color:var(--mute);margin-top:4px}
+.tech{background:#f3f5f9}
+.scroll{overflow-x:auto;background:#fff;border-radius:8px}
+.scroll img{width:100%;min-width:640px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 24px;margin:32px 0 0}
+dt{font-weight:700}dd{margin:0}
+@media(max-width:760px){.top,.demos{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="in">
+  <p class="brand">CHWIMEET</p>
+  <div class="top">
+    <div>
+      <h1>장비가 이어주는 취미의 시작</h1>
+      <p class="lead">취미 장비를 가진 사람과 필요한 사람을 연결하는 P2P 대여 플랫폼, 취밋입니다.</p>
+      <div class="status" role="status">
+        <b id="state">데모 서버를 확인하고 있습니다</b>
+        <span id="detail">켜져 있으면 서비스로 자동 이동합니다.</span>
+      </div>
+      <nav class="links" aria-label="바로가기">
+        <a class="main" id="go" hidden>서비스로 이동</a>
+        <a href="https://github.com/jjuchan/ChwiMeet_BE">백엔드 GitHub</a>
+        <a href="https://github.com/jjuchan/ChwiMeet_FE">프론트 GitHub</a>
+      </nav>
+    </div>
+    <video src="assets/posts.mp4" poster="assets/posts.jpg" controls muted loop playsinline preload="none" aria-label="게시글 목록 시연 영상"></video>
+  </div>
+</div></header>
+
+<main>
+<section class="band"><div class="in">
+  <h2>주요 기능 시연</h2>
+  <div class="demos">
+    <article>
+      <video src="assets/ai-search.mp4" poster="assets/ai-search.jpg" controls muted loop playsinline preload="none" aria-label="AI 검색 시연 영상"></video>
+      <h3>AI 검색</h3>
+      <p>MariaDB Vector로 후보를 찾고 reranker로 재정렬한 뒤 LLM이 답변합니다.</p>
+    </article>
+    <article>
+      <video src="assets/reservation.mp4" poster="assets/reservation.jpg" controls muted loop playsinline preload="none" aria-label="예약 신청 시연 영상"></video>
+      <h3>예약</h3>
+      <p>날짜, 옵션, 수령·반납 방식을 고릅니다. 이미 예약된 기간은 차단합니다.</p>
+    </article>
+    <article>
+      <video src="assets/chat.mp4" poster="assets/chat.jpg" controls muted loop playsinline preload="none" aria-label="채팅 시연 영상"></video>
+      <h3>실시간 채팅</h3>
+      <p>게시글에서 호스트와 채팅방을 만들고 WebSocket으로 대화합니다.</p>
+    </article>
+    <article>
+      <video src="assets/notification.mp4" poster="assets/notification.jpg" controls muted loop playsinline preload="none" aria-label="알림 시연 영상"></video>
+      <h3>실시간 알림</h3>
+      <p>예약 등 주요 이벤트를 SSE로 바로 알려줍니다.</p>
+    </article>
+  </div>
+</div></section>
+
+<section class="band tech"><div class="in">
+  <h2>아키텍처와 기술 스택</h2>
+  <div class="scroll"><img src="assets/architecture.png" width="1600" height="731" loading="lazy" alt="취밋 서비스 아키텍처 구성도"></div>
+  <p class="note">팀 프로젝트 당시의 구성입니다. 현재 데모 서버는 Docker Compose로 운영합니다.</p>
+  <dl>
+    <dt>백엔드</dt><dd>Java, Spring Boot, Spring Security, Spring Data JPA, Spring AI, Quartz</dd>
+    <dt>데이터</dt><dd>MariaDB, Redis, Querydsl, jOOQ, Flyway</dd>
+    <dt>프론트</dt><dd>Next.js, React Query, Zustand, Tailwind CSS</dd>
+    <dt>인프라</dt><dd>Docker, GitHub Actions, AWS S3·Lambda·CloudFront</dd>
+  </dl>
+</div></section>
+</main>
+
+<script>
+{
+  const state = document.getElementById("state");
+  const detail = document.getElementById("detail");
+  const go = document.getElementById("go");
+  // ?stay=1 이면 서버가 켜져 있어도 이 페이지에 머묾
+  const stay = new URLSearchParams(location.search).has("stay");
+
+  const showDown = () => {
+    state.textContent = "지금은 데모 서버가 꺼져 있습니다";
+    detail.textContent = "아래 시연 영상과 GitHub에서 프로젝트를 확인하실 수 있습니다.";
+  };
+
+  fetch("/api/status", { cache: "no-store", signal: AbortSignal.timeout(8000) })
+    .then((res) => res.json())
+    .then(({ up, url }) => {
+      if (!up) return showDown();
+      go.href = url;
+      go.hidden = false;
+      state.textContent = "데모 서버가 켜져 있습니다";
+      detail.textContent = stay ? "버튼을 누르면 서비스로 이동합니다." : "잠시 후 서비스로 이동합니다.";
+      // replace: 뒤로 가기를 눌렀을 때 다시 이동되는 것을 막음
+      if (!stay) setTimeout(() => location.replace(url), 1200);
+    })
+    .catch(showDown);
+}
+</script>
+</body>
+</html>
